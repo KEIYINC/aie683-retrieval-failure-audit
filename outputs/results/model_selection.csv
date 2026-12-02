@@ -1,0 +1,19 @@
+dataset,family,params,tuning_brier
+scifact,constant,{},0.19604938271604933
+scifact,dispersion,"{""C"": 1.0}",0.16543056856050875
+scifact,logistic,"{""C"": 0.1}",0.17026716930165575
+scifact,logistic,"{""C"": 1.0}",0.16981077858855756
+scifact,logistic,"{""C"": 10.0}",0.16476614828442135
+scifact,hist_gb,"{""max_leaf_nodes"": 3, ""min_samples_leaf"": 10}",0.160180381893932
+scifact,hist_gb,"{""max_leaf_nodes"": 3, ""min_samples_leaf"": 20}",0.1574253511493583
+scifact,hist_gb,"{""max_leaf_nodes"": 7, ""min_samples_leaf"": 10}",0.15428472978369326
+scifact,hist_gb,"{""max_leaf_nodes"": 7, ""min_samples_leaf"": 20}",0.1667609463951916
+nfcorpus,constant,{},0.23438548685870764
+nfcorpus,dispersion,"{""C"": 1.0}",0.20624980905767487
+nfcorpus,logistic,"{""C"": 0.1}",0.1951166368184461
+nfcorpus,logistic,"{""C"": 1.0}",0.18990762458092297
+nfcorpus,logistic,"{""C"": 10.0}",0.18927020668123354
+nfcorpus,hist_gb,"{""max_leaf_nodes"": 3, ""min_samples_leaf"": 10}",0.2198033010140205
+nfcorpus,hist_gb,"{""max_leaf_nodes"": 3, ""min_samples_leaf"": 20}",0.21683023086751163
+nfcorpus,hist_gb,"{""max_leaf_nodes"": 7, ""min_samples_leaf"": 10}",0.23265251087077865
+nfcorpus,hist_gb,"{""max_leaf_nodes"": 7, ""min_samples_leaf"": 20}",0.2274911256614781

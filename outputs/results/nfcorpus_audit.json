@@ -1,0 +1,32 @@
+{
+  "documents": 3633,
+  "query_strings_in_file": 3237,
+  "queries": 323,
+  "positive_qrels": 12334,
+  "negative_qrels": 0,
+  "qrels": 12334,
+  "empty_documents": 0,
+  "duplicate_ids": 0,
+  "duplicate_qrels": 0,
+  "invalid_references": 0,
+  "split_source": "BEIR official qrels/test.tsv; internally split for prediction",
+  "checksums": {
+    "corpus.jsonl": "10cc83ef1826b1425e6a87090b5140b39b27755d5a27e48215a88611c899991f",
+    "queries.jsonl": "d024e6621b84925d485ae473d316a0c3af31c62c8068a59fb29d22f7613aef2a",
+    "qrels/test.tsv": "f8fba6ef3d4dd9c3a242a8ba4ae38276fc3622fce7dcbae764766d564542fd2a"
+  },
+  "dataset_hash": "24070f5d12c73460872f5dd6652fab4fa0759cef67648c4df20f48ba727dba07",
+  "dataset": "nfcorpus",
+  "retriever": "BM25",
+  "ranking_hash": "9f3566707949f12ad8ad509de961bfd30c19cb537ad226b53f38bc0130bd42ba",
+  "feature_hash": "a802240ae683fc2f7e2142316e98e6fae8a14872a01892ba40ca6d0efc08b985",
+  "retrieval_seconds": 0.8777176250005141,
+  "confirmed_hits": 201,
+  "confirmed_failures": 0,
+  "unresolved": 122,
+  "missing_top5": 1165,
+  "n_train": 193,
+  "n_tune": 32,
+  "n_cal": 33,
+  "n_test": 65
+}

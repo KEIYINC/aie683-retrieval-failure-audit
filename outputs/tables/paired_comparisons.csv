@@ -1,0 +1,5 @@
+dataset,model_left,model_right,difference_definition,brier_difference,ci_low,ci_high,n,left_run_id,right_run_id
+scifact,logistic,constant,Brier(left) minus Brier(right); negative favors left,-0.0445328593807,-0.0998366303678,0.00867798837609,60,fdab7f205c2040b28baeffbfac9565d0,69696a9c7b874f84806608dfdd2ea03e
+scifact,hist_gb,logistic,Brier(left) minus Brier(right); negative favors left,-0.0151103979245,-0.0499010950956,0.0207412480504,60,e43a0718caab4e109dda8d11e33fb31f,fdab7f205c2040b28baeffbfac9565d0
+nfcorpus,logistic,constant,Brier(left) minus Brier(right); negative favors left,-0.0369826421987,-0.0863880564887,0.0066606230096,65,9ca0cb3f324a40d09f32fe9ebbac1aea,b1c8fd7b2abd4569a643f0c671115620
+nfcorpus,hist_gb,logistic,Brier(left) minus Brier(right); negative favors left,0.0228389999071,-0.00588374680252,0.0568007046793,65,26d7e24f1d804d638963bf2fabba054e,9ca0cb3f324a40d09f32fe9ebbac1aea

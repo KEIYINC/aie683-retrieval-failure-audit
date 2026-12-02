@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering\caption{Held-out failure-proxy prediction at full available qrels. Brier is lower-is-better; AUROC and classifier AP are higher-is-better. Intervals resample queries (2,000 paired bootstrap draws).}
+\label{tab:baseline}\small
+\begin{tabular}{llrrrrr}
+\toprule
+Dataset & Predictor & Brier & 95\% Brier interval & AUROC & AP & Proxy failures / test $N$\\
+\midrule
+SciFact & Constant & 0.1875 & [0.1364, 0.2472] & 0.5000 & 0.2500 & 15 / 60\\
+SciFact & Dispersion logistic & 0.1426 & [0.1034, 0.1872] & 0.8519 & 0.6819 & 15 / 60\\
+SciFact & Logistic regression & 0.1430 & [0.0995, 0.1965] & 0.8281 & 0.6708 & 15 / 60\\
+SciFact & Histogram boosting & 0.1279 & [0.0708, 0.1921] & 0.8089 & 0.6893 & 15 / 60\\
+\midrule
+NFCorpus & Constant & 0.2367 & [0.2068, 0.2667] & 0.5000 & 0.3846 & 25 / 65\\
+NFCorpus & Dispersion logistic & 0.2379 & [0.2000, 0.2795] & 0.5830 & 0.5275 & 25 / 65\\
+NFCorpus & Logistic regression & 0.1997 & [0.1515, 0.2468] & 0.7220 & 0.6850 & 25 / 65\\
+NFCorpus & Histogram boosting & 0.2226 & [0.1762, 0.2695] & 0.6615 & 0.5892 & 25 / 65\\
+\bottomrule\end{tabular}
+\end{table*}

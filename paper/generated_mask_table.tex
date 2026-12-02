@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering\caption{Logistic regression under 25\% judgment retention. Mean loss across five masks; confidence intervals average repeated losses within each query before resampling queries. Tuning/calibration labels remain fixed. Reference-scored loss always uses the fullest available proxy.}
+\label{tab:mask}\small
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Masked stages & Observed Brier & 95\% query interval & Reference-scored Brier & Observed failure rate\\
+\midrule
+SciFact & Evaluation only & 0.4585 & [0.3959, 0.5242] & 0.1430 & 81.3\%\\
+SciFact & Training only & 0.4909 & [0.4199, 0.5574] & 0.4909 & 25.0\%\\
+SciFact & Training + evaluation & 0.1559 & [0.1244, 0.1883] & 0.4909 & 81.3\%\\
+\midrule
+NFCorpus & Evaluation only & 0.3126 & [0.2685, 0.3542] & 0.1997 & 69.2\%\\
+NFCorpus & Training only & 0.3303 & [0.2642, 0.3975] & 0.3303 & 38.5\%\\
+NFCorpus & Training + evaluation & 0.2015 & [0.1630, 0.2438] & 0.3303 & 69.2\%\\
+\bottomrule\end{tabular}
+\end{table*}

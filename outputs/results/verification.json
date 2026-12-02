@@ -1,0 +1,18 @@
+{
+  "model_condition_runs_verified": 644,
+  "prediction_rows_verified": 40250,
+  "all_model_runs_finished": true,
+  "max_saved_metric_error": 2.220446049250313e-16,
+  "max_mlflow_metric_error": 2.220446049250313e-16,
+  "evaluation_only_probabilities_fixed": true,
+  "baseline_table_matches_mlflow": true,
+  "paper_numeric_macros_verified": 95,
+  "core_source_hash_matches_execution": true,
+  "clean_reproduction": {
+    "runs_compared": 644,
+    "max_metric_delta": 0.0,
+    "ranking_and_prediction_hashes_identical": true,
+    "splits_and_features_byte_identical": true,
+    "fresh_indexes_rebuilt": true
+  }
+}

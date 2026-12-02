@@ -1,0 +1,17 @@
+datasets: [scifact, nfcorpus]
+retriever: BM25Okapi
+bm25: {k1: 1.5, b: 0.75, epsilon: 0.25}
+tokenizer: lowercase ASCII alphanumeric regex; no stemming or stopword removal
+top_k: 50
+failure_k: 5
+split_seed: 42
+model_seed: 42
+mask_seeds: [42, 43, 44, 45, 46]
+retention_rates: [1.0, 0.75, 0.50, 0.25]
+mask_protocol: nested independent Bernoulli per original qrel; sorted query/document IDs
+mask_modes: [train_only, eval_only, both]
+validation: tune and calibration queries always use full reference qrels; never masked
+hyperparameters: chosen once on tuning Brier at full retention, then frozen
+bootstrap_repetitions: 2000
+bootstrap_seed: 42
+calibration_min_per_class: 5

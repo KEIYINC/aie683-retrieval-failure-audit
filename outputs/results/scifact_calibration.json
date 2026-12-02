@@ -1,0 +1,13 @@
+{
+  "n_cal": 30,
+  "class_counts": [
+    23,
+    7
+  ],
+  "calibrated_models": [
+    "dispersion_platt",
+    "logistic_platt",
+    "hist_gb_platt"
+  ],
+  "rule": "At least 5 calibration queries in each class and nonconstant predictions; reference calibration labels always fixed"
+}

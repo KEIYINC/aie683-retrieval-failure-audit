@@ -1,0 +1,382 @@
+{
+  "SciConstBrier": {
+    "value": 0.187530864198,
+    "rendered": "0.1875"
+  },
+  "SciConstAuroc": {
+    "value": 0.5,
+    "rendered": "0.5000"
+  },
+  "SciConstAP": {
+    "value": 0.25,
+    "rendered": "0.2500"
+  },
+  "SciConstBoundLow": {
+    "value": 0.0597530864198,
+    "rendered": "0.0598"
+  },
+  "SciConstBoundHigh": {
+    "value": 0.187530864198,
+    "rendered": "0.1875"
+  },
+  "SciDispBrier": {
+    "value": 0.142551084326,
+    "rendered": "0.1426"
+  },
+  "SciDispAuroc": {
+    "value": 0.851851851852,
+    "rendered": "0.8519"
+  },
+  "SciDispAP": {
+    "value": 0.681881784124,
+    "rendered": "0.6819"
+  },
+  "SciDispBoundLow": {
+    "value": 0.0872116269101,
+    "rendered": "0.0872"
+  },
+  "SciDispBoundHigh": {
+    "value": 0.142551084326,
+    "rendered": "0.1426"
+  },
+  "SciLRBrier": {
+    "value": 0.142998004817,
+    "rendered": "0.1430"
+  },
+  "SciLRAuroc": {
+    "value": 0.828148148148,
+    "rendered": "0.8281"
+  },
+  "SciLRAP": {
+    "value": 0.670820053783,
+    "rendered": "0.6708"
+  },
+  "SciLRBoundLow": {
+    "value": 0.101296334789,
+    "rendered": "0.1013"
+  },
+  "SciLRBoundHigh": {
+    "value": 0.169647208107,
+    "rendered": "0.1696"
+  },
+  "SciHGBBrier": {
+    "value": 0.127887606892,
+    "rendered": "0.1279"
+  },
+  "SciHGBAuroc": {
+    "value": 0.808888888889,
+    "rendered": "0.8089"
+  },
+  "SciHGBAP": {
+    "value": 0.689301057393,
+    "rendered": "0.6893"
+  },
+  "SciHGBBoundLow": {
+    "value": 0.0721612307663,
+    "rendered": "0.0722"
+  },
+  "SciHGBBoundHigh": {
+    "value": 0.212211801507,
+    "rendered": "0.2122"
+  },
+  "SciDispCalBrier": {
+    "value": 0.137566382226,
+    "rendered": "0.1376"
+  },
+  "SciDispCalAuroc": {
+    "value": 0.851851851852,
+    "rendered": "0.8519"
+  },
+  "SciDispCalAP": {
+    "value": 0.681881784124,
+    "rendered": "0.6819"
+  },
+  "SciDispCalBoundLow": {
+    "value": 0.0698586859421,
+    "rendered": "0.0699"
+  },
+  "SciDispCalBoundHigh": {
+    "value": 0.139800439098,
+    "rendered": "0.1398"
+  },
+  "SciLRCalBrier": {
+    "value": 0.138057542434,
+    "rendered": "0.1381"
+  },
+  "SciLRCalAuroc": {
+    "value": 0.828148148148,
+    "rendered": "0.8281"
+  },
+  "SciLRCalAP": {
+    "value": 0.670820053783,
+    "rendered": "0.6708"
+  },
+  "SciLRCalBoundLow": {
+    "value": 0.0801275269065,
+    "rendered": "0.0801"
+  },
+  "SciLRCalBoundHigh": {
+    "value": 0.154157292706,
+    "rendered": "0.1542"
+  },
+  "SciHGBCalBrier": {
+    "value": 0.135777077687,
+    "rendered": "0.1358"
+  },
+  "SciHGBCalAuroc": {
+    "value": 0.808888888889,
+    "rendered": "0.8089"
+  },
+  "SciHGBCalAP": {
+    "value": 0.689301057393,
+    "rendered": "0.6893"
+  },
+  "SciHGBCalBoundLow": {
+    "value": 0.0759233533387,
+    "rendered": "0.0759"
+  },
+  "SciHGBCalBoundHigh": {
+    "value": 0.147349270651,
+    "rendered": "0.1473"
+  },
+  "SciFullProxyPercent": {
+    "value": 24.6666666667,
+    "rendered": "24.7"
+  },
+  "SciQuarterProxyPercent": {
+    "value": 79.80000000000001,
+    "rendered": "79.8"
+  },
+  "SciLRDelta": {
+    "value": -0.0445328593807,
+    "rendered": "-0.0445"
+  },
+  "SciLRDeltaLow": {
+    "value": -0.0998366303678,
+    "rendered": "-0.0998"
+  },
+  "SciLRDeltaHigh": {
+    "value": 0.00867798837609,
+    "rendered": "0.0087"
+  },
+  "SciHGBDelta": {
+    "value": -0.0151103979245,
+    "rendered": "-0.0151"
+  },
+  "SciHGBDeltaLow": {
+    "value": -0.0499010950956,
+    "rendered": "-0.0499"
+  },
+  "SciHGBDeltaHigh": {
+    "value": 0.0207412480504,
+    "rendered": "0.0207"
+  },
+  "SciLREvalQuarterBrier": {
+    "value": 0.458465549169,
+    "rendered": "0.4585"
+  },
+  "SciLREvalQuarterDelta": {
+    "value": 0.315467544353,
+    "rendered": "0.3155"
+  },
+  "SciLRBothQuarterBrier": {
+    "value": 0.155870925502,
+    "rendered": "0.1559"
+  },
+  "SciLRBothQuarterRefBrier": {
+    "value": 0.490935099959,
+    "rendered": "0.4909"
+  },
+  "NfcConstBrier": {
+    "value": 0.236727057205,
+    "rendered": "0.2367"
+  },
+  "NfcConstAuroc": {
+    "value": 0.5,
+    "rendered": "0.5000"
+  },
+  "NfcConstAP": {
+    "value": 0.384615384615,
+    "rendered": "0.3846"
+  },
+  "NfcConstBoundLow": {
+    "value": 0.143064243335,
+    "rendered": "0.1431"
+  },
+  "NfcConstBoundHigh": {
+    "value": 0.236727057205,
+    "rendered": "0.2367"
+  },
+  "NfcDispBrier": {
+    "value": 0.23791463741,
+    "rendered": "0.2379"
+  },
+  "NfcDispAuroc": {
+    "value": 0.583,
+    "rendered": "0.5830"
+  },
+  "NfcDispAP": {
+    "value": 0.527488411785,
+    "rendered": "0.5275"
+  },
+  "NfcDispBoundLow": {
+    "value": 0.154838658519,
+    "rendered": "0.1548"
+  },
+  "NfcDispBoundHigh": {
+    "value": 0.244659957314,
+    "rendered": "0.2447"
+  },
+  "NfcLRBrier": {
+    "value": 0.199744415007,
+    "rendered": "0.1997"
+  },
+  "NfcLRAuroc": {
+    "value": 0.722,
+    "rendered": "0.7220"
+  },
+  "NfcLRAP": {
+    "value": 0.684951682115,
+    "rendered": "0.6850"
+  },
+  "NfcLRBoundLow": {
+    "value": 0.12004510853,
+    "rendered": "0.1200"
+  },
+  "NfcLRBoundHigh": {
+    "value": 0.291619255027,
+    "rendered": "0.2916"
+  },
+  "NfcHGBBrier": {
+    "value": 0.222583414914,
+    "rendered": "0.2226"
+  },
+  "NfcHGBAuroc": {
+    "value": 0.6615,
+    "rendered": "0.6615"
+  },
+  "NfcHGBAP": {
+    "value": 0.589203468366,
+    "rendered": "0.5892"
+  },
+  "NfcHGBBoundLow": {
+    "value": 0.128464070013,
+    "rendered": "0.1285"
+  },
+  "NfcHGBBoundHigh": {
+    "value": 0.287351276236,
+    "rendered": "0.2874"
+  },
+  "NfcDispCalBrier": {
+    "value": 0.236592298942,
+    "rendered": "0.2366"
+  },
+  "NfcDispCalAuroc": {
+    "value": 0.583,
+    "rendered": "0.5830"
+  },
+  "NfcDispCalAP": {
+    "value": 0.527488411785,
+    "rendered": "0.5275"
+  },
+  "NfcDispCalBoundLow": {
+    "value": 0.146904804236,
+    "rendered": "0.1469"
+  },
+  "NfcDispCalBoundHigh": {
+    "value": 0.238403480048,
+    "rendered": "0.2384"
+  },
+  "NfcLRCalBrier": {
+    "value": 0.196630186777,
+    "rendered": "0.1966"
+  },
+  "NfcLRCalAuroc": {
+    "value": 0.722,
+    "rendered": "0.7220"
+  },
+  "NfcLRCalAP": {
+    "value": 0.684951682115,
+    "rendered": "0.6850"
+  },
+  "NfcLRCalBoundLow": {
+    "value": 0.136722404506,
+    "rendered": "0.1367"
+  },
+  "NfcLRCalBoundHigh": {
+    "value": 0.26724613127,
+    "rendered": "0.2672"
+  },
+  "NfcHGBCalBrier": {
+    "value": 0.218044932942,
+    "rendered": "0.2180"
+  },
+  "NfcHGBCalAuroc": {
+    "value": 0.6615,
+    "rendered": "0.6615"
+  },
+  "NfcHGBCalAP": {
+    "value": 0.589203468366,
+    "rendered": "0.5892"
+  },
+  "NfcHGBCalBoundLow": {
+    "value": 0.135585266992,
+    "rendered": "0.1356"
+  },
+  "NfcHGBCalBoundHigh": {
+    "value": 0.272455801189,
+    "rendered": "0.2725"
+  },
+  "NfcFullProxyPercent": {
+    "value": 37.770897832799996,
+    "rendered": "37.8"
+  },
+  "NfcQuarterProxyPercent": {
+    "value": 71.3312693498,
+    "rendered": "71.3"
+  },
+  "NfcLRDelta": {
+    "value": -0.0369826421987,
+    "rendered": "-0.0370"
+  },
+  "NfcLRDeltaLow": {
+    "value": -0.0863880564887,
+    "rendered": "-0.0864"
+  },
+  "NfcLRDeltaHigh": {
+    "value": 0.0066606230096,
+    "rendered": "0.0067"
+  },
+  "NfcHGBDelta": {
+    "value": 0.0228389999071,
+    "rendered": "0.0228"
+  },
+  "NfcHGBDeltaLow": {
+    "value": -0.00588374680252,
+    "rendered": "-0.0059"
+  },
+  "NfcHGBDeltaHigh": {
+    "value": 0.0568007046793,
+    "rendered": "0.0568"
+  },
+  "NfcLREvalQuarterBrier": {
+    "value": 0.3125623328,
+    "rendered": "0.3126"
+  },
+  "NfcLREvalQuarterDelta": {
+    "value": 0.112817917793,
+    "rendered": "0.1128"
+  },
+  "NfcLRBothQuarterBrier": {
+    "value": 0.201498244568,
+    "rendered": "0.2015"
+  },
+  "NfcLRBothQuarterRefBrier": {
+    "value": 0.330334959954,
+    "rendered": "0.3303"
+  },
+  "ReportArtifactRun": {
+    "value": "ca6d863c54074022aa9b040eb5f2a46d",
+    "rendered": "ca6d863c54074022aa9b040eb5f2a46d"
+  }
+}

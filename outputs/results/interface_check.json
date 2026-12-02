@@ -1,0 +1,8 @@
+{
+  "command": "mlflow server --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 15000",
+  "health_http_status": 200,
+  "health_body": "OK",
+  "experiment_search_http_status": 200,
+  "experiment_found": "aie683-retrieval-failure-progress",
+  "scope": "Local server health and experiment-search API checked; server then stopped"
+}

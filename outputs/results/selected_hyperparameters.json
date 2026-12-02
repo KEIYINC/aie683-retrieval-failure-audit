@@ -1,0 +1,28 @@
+{
+  "scifact": {
+    "constant": {},
+    "dispersion": {
+      "C": 1.0
+    },
+    "logistic": {
+      "C": 10.0
+    },
+    "hist_gb": {
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10
+    }
+  },
+  "nfcorpus": {
+    "constant": {},
+    "dispersion": {
+      "C": 1.0
+    },
+    "logistic": {
+      "C": 10.0
+    },
+    "hist_gb": {
+      "max_leaf_nodes": 3,
+      "min_samples_leaf": 20
+    }
+  }
+}
