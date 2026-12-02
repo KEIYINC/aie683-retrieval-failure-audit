@@ -1,10 +1,12 @@
-"""Package the progress PDF, repository instructions and original tracking evidence."""
+"""Package the progress PDF, complete research sources and tracking evidence."""
 import csv
 import hashlib
+import io
 import json
 import shutil
 import sqlite3
 import subprocess
+import tarfile
 import tempfile
 import zipfile
 from pathlib import Path
@@ -30,6 +32,31 @@ def main():
     commit = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=root, text=True
     ).strip()
+    source_tar = subprocess.check_output(
+        ["git", "archive", "--format=tar", "HEAD"], cwd=root
+    )
+    redundant_exports = {
+        "paper/progress_report.pdf",
+        "outputs/figures/evaluation_masking_brier.png",
+        "outputs/figures/judgment_retention_failures.png",
+    }
+    with tarfile.open(fileobj=io.BytesIO(source_tar)) as archive:
+        sources = {
+            entry.name: archive.extractfile(entry).read()
+            for entry in archive.getmembers()
+            if entry.isfile() and entry.name not in redundant_exports
+        }
+    required = {
+        "README.md", "uv.lock", "pyproject.toml", "configs/progress.yaml",
+        "src/models.py", "scripts/run_progress_experiments.py",
+        "scripts/relocate_tracking.py", "tests/test_models.py",
+        "paper/progress_report.tex", "paper/references.bib",
+        "outputs/results/run_registry.csv", "outputs/results/test_predictions.csv",
+    }
+    assert required <= sources.keys(), "Missing research source files"
+    assert not any(set(Path(name).parts) & {
+        ".git", ".venv", "data", "cache", "archive", "deliverables"
+    } for name in sources), "Unexpected non-source directory in snapshot"
     with (root / "outputs/results/run_registry.csv").open() as f:
         registry = list(csv.DictReader(f))
     run_ids = {row["run_id"] for row in registry}
@@ -44,11 +71,13 @@ def main():
 Umut Eren Keiyinci | Instructor: Dr. Hakan Emekci
 
 Report: {PDF_NAME}
-Code, environment lock, tests, query splits and checked result tables:
+Included source folder: research_code/
+It contains the code, environment lock, tests, configuration, paper sources,
+query splits and checked result tables. The same source is published at:
 {REPOSITORY}
 Source commit: {commit}
 
-The repository README gives the complete reproduction and PDF build commands.
+research_code/README.md gives the complete reproduction and PDF build commands.
 The report is a progress draft; experiments proposed for the final paper are
 identified as unfinished.
 
@@ -58,8 +87,8 @@ evidence and scientific report artifacts. The registry contains {len(run_ids)}
 model-condition evaluations. Raw benchmark corpora are downloaded separately
 using the repository's data preparation script.
 
-To inspect the saved MLflow records, clone the repository, check out the source
-commit above, and extract mlflow_tracking.zip into the repository root. Then run:
+To inspect the saved MLflow records, extract mlflow_tracking.zip into the
+included research_code/ folder. Open a terminal in research_code/ and run:
 
 uv sync --frozen --python 3.12.14
 uv run python scripts/relocate_tracking.py
@@ -94,15 +123,19 @@ only; original run IDs, parameters and metrics remain intact.
     with zipfile.ZipFile(out / ZIP_NAME, "w", zipfile.ZIP_DEFLATED) as z:
         for name in members:
             z.write(out / name, name)
+        for name in sorted(sources):
+            z.writestr("research_code/" + name, sources[name])
     with zipfile.ZipFile(out / ZIP_NAME) as z:
         assert z.testzip() is None
-        assert z.namelist() == members
+        source_members = ["research_code/" + name for name in sorted(sources)]
+        assert z.namelist() == members + source_members
+        assert all(z.read("research_code/" + name) == data for name, data in sources.items())
         assert hashlib.sha256(z.read(PDF_NAME)).hexdigest() == sha(root / "paper/progress_report.pdf")
     assert (out / ZIP_NAME).stat().st_size < 100_000_000
     verification = {
         "git_commit": commit, "repository_url": REPOSITORY,
         "pdf_sha256": sha(out / PDF_NAME), "zip_sha256": sha(out / ZIP_NAME),
-        "zip_bytes": (out / ZIP_NAME).stat().st_size, "zip_members": members,
+        "zip_bytes": (out / ZIP_NAME).stat().st_size, "zip_members": members + source_members, "source_files": len(sources),
         "tracking_members": tracking_members, "finished_tracking_runs": len(finished),
         "evaluation_runs": len(run_ids), "zip_crc_check_passed": True,
         "under_portal_100MB_limit": True, "contains_raw_datasets": False,
