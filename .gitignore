@@ -19,3 +19,5 @@ paper/*.blg
 paper/rendered/
 paper/compile_check*
 deliverables/
+archive/
+outputs/local_checks/

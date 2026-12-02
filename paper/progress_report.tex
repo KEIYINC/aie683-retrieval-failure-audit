@@ -71,7 +71,7 @@ Table~\ref{tab:data} reports validated loaded counts. IDs, qrel references, dupl
 
 Logistic regression selects $C=10$ on both corpora. Boosting selects 7 leaves/minimum leaf size 10 on SciFact and 3/20 on NFCorpus. Four primary models plus three eligible sigmoid variants yield seven variants. One full-retention condition plus $3$ lower rates $\times\,5$ masks $\times\,3$ settings gives 322 model-condition records per corpus, 644 total; evaluation-only records reuse fits.
 
-The locked environment records Python 3.12.14, NumPy 2.5.5, pandas 2.3.3, SciPy 1.18.1, scikit-learn 1.7.2, rank-bm25 0.2.2 and MLflow 3.18.0. Numerical libraries use two CPU threads. SQLite-backed MLflow stores seeds, parameters, checksums, hashes, metrics and per-query evidence. CSV tables map reported values to full run IDs; the code, lock file and all output tables accompany the report.
+The locked environment records Python 3.12.14, NumPy 2.5.5, pandas 2.3.3, SciPy 1.18.1, scikit-learn 1.7.2, rank-bm25 0.2.2 and MLflow 3.18.0. Numerical libraries use two CPU threads. SQLite-backed MLflow stores seeds, parameters, checksums, hashes, metrics and per-query evidence. CSV tables map reported values to full run IDs; the repository provides the code, lock file and output tables.
 
 \section{Preliminary Results}
 \subsection{Reference-proxy comparison}
@@ -106,7 +106,7 @@ One split, one tokenizer and one lexical retriever limit generalization. Test se
 The final study will focus on whether model-order changes survive a frozen all-MiniLM-L6-v2 replication and a grade-independent rank-biased masking intervention on the same query splits. Matching Round-5 TREC-COVID Complete documents and cumulative qrels will provide untuned external diagnostics with explicit negatives; grades 1--2 count as relevant. Paired loss-difference bounds will test whether the assessed evidence can identify a preferred predictor. Grade-2-only relevance, calibration ablation and risk--coverage analysis remain secondary checks after these core comparisons.
 
 \section*{Code and Evidence Availability}
-Source and checked outputs: \url{https://github.com/KEIYINC/aie683-retrieval-failure-audit}. The accompanying code includes the lock file, splits, full run registry, query predictions and supplementary tables/figures. Report-artifact run: {\footnotesize\texttt{\ReportArtifactRun}.}
+Source and checked outputs: \url{https://github.com/KEIYINC/aie683-retrieval-failure-audit}. The repository contains the lock file, splits, full run registry, query predictions and supplementary tables/figures. Report-artifact run: {\footnotesize\texttt{\ReportArtifactRun}.}
 
 \section*{AI-Use Statement}
 AI tools assisted with code development and verification, and with drafting and rephrasing sentences in the report. The author remains responsible for the submitted work.

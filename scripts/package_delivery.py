@@ -1,13 +1,23 @@
-"""Package checked report, source snapshot, real Git history and tracking evidence."""
+"""Package the progress PDF, repository instructions and original tracking evidence."""
+import csv
 import hashlib
 import json
 import shutil
 import sqlite3
 import subprocess
-import tarfile
 import tempfile
 import zipfile
 from pathlib import Path
+
+
+REPOSITORY = "https://github.com/KEIYINC/aie683-retrieval-failure-audit"
+PDF_NAME = "AIE683_Progress_Report_Umut_Eren_Keiyinci.pdf"
+ZIP_NAME = "AIE683_Progress_Report_Keiyinci_2026-12-03.zip"
+PRIVATE_NOTES = {
+    "independent_paper_qa.md", "interface_check.json", "proposal_provenance.md",
+    "publication_verification.json", "compact_report_verification.json",
+    "source_verification.md",
+}
 
 
 def sha(path):
@@ -15,80 +25,91 @@ def sha(path):
 
 
 def main():
-    root = Path.cwd()
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run(["git", "diff", "--quiet", "HEAD"], cwd=root, check=True)
+    commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True
+    ).strip()
+    with (root / "outputs/results/run_registry.csv").open() as f:
+        registry = list(csv.DictReader(f))
+    run_ids = {row["run_id"] for row in registry}
+    assert len(run_ids) == len(registry), "Duplicate evaluation run IDs"
     out = root / "deliverables/2026-12-03"
     out.mkdir(parents=True, exist_ok=True)
-    pdf_name = "AIE683_Progress_Report_Umut_Eren_Keiyinci.pdf"
-    zip_name = "AIE683_Progress_Report_Keiyinci_2026-12-03.zip"
-    shutil.copy2(root / "paper/progress_report.pdf", out / pdf_name)
-    for p in (root / "paper").glob("*.tex"):
-        if p.name.startswith("compile_check"):
-            continue
-        text = p.read_text().replace("../outputs/figures/", "figures/")
-        (out / p.name).write_text(text)
-    shutil.copy2(root / "paper/references.bib", out / "references.bib")
-    (out / "figures").mkdir(exist_ok=True)
-    for p in (root / "outputs/figures").glob("*.pdf"):
-        shutil.copy2(p, out / "figures" / p.name)
-    code = out / "research_code"
-    code.mkdir(exist_ok=True)
+    members = [PDF_NAME, "README.txt", "mlflow_tracking.zip"]
+    unexpected = set(p.name for p in out.iterdir()) - set(members + [ZIP_NAME])
+    assert not unexpected, f"Archive previous delivery files before packaging: {unexpected}"
+    shutil.copy2(root / "paper/progress_report.pdf", out / PDF_NAME)
+    (out / "README.txt").write_text(f"""AIE683 Machine Learning - Research Project Progress Report
+Umut Eren Keiyinci | Instructor: Dr. Hakan Emekci
+
+Report: {PDF_NAME}
+Code, environment lock, tests, query splits and checked result tables:
+{REPOSITORY}
+Source commit: {commit}
+
+The repository README gives the complete reproduction and PDF build commands.
+The report is a progress draft; experiments proposed for the final paper are
+identified as unfinished.
+
+Original experiment records: mlflow_tracking.zip
+This contains the MLflow SQLite database, parameters, metrics, per-query run
+evidence and scientific report artifacts. The registry contains {len(run_ids)}
+model-condition evaluations. Raw benchmark corpora are downloaded separately
+using the repository's data preparation script.
+
+To inspect the saved MLflow records, clone the repository, check out the source
+commit above, and extract mlflow_tracking.zip into the repository root. Then run:
+
+uv sync --frozen --python 3.12.14
+uv run python scripts/relocate_tracking.py
+uv run mlflow server --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
+
+Open http://127.0.0.1:5000 locally. Relocation changes artifact path prefixes
+only; original run IDs, parameters and metrics remain intact.
+""", encoding="utf-8")
     with tempfile.TemporaryDirectory() as temporary:
-        temp = Path(temporary)
-        archive = temp / "source.tar"
-        with archive.open("wb") as f:
-            subprocess.run(["git", "archive", "--format=tar", "HEAD"], stdout=f, check=True)
-        with tarfile.open(archive) as tar:
-            tar.extractall(code, filter="data")
-        backup = temp / "mlflow.db"
-        with sqlite3.connect(root / "mlflow.db") as src, sqlite3.connect(backup) as dst:
-            src.backup(dst)
-        with zipfile.ZipFile(out / "mlflow_tracking.zip", "w", compression=zipfile.ZIP_DEFLATED) as z:
+        backup = Path(temporary) / "mlflow.db"
+        with sqlite3.connect(
+            f"file:{root / 'mlflow.db'}?mode=ro", uri=True
+        ) as source, sqlite3.connect(backup) as destination:
+            source.backup(destination)
+            finished = {r[0] for r in destination.execute(
+                "SELECT run_uuid FROM runs WHERE status='FINISHED'"
+            )}
+        assert run_ids <= finished, "Missing or unfinished original evaluations"
+        artifacts = root / "outputs/mlartifacts"
+        for run_id in run_ids:
+            for name in ("run_evidence.json", "dataset_audit.json"):
+                assert (artifacts / run_id / "artifacts" / name).is_file(), (run_id, name)
+        with zipfile.ZipFile(out / "mlflow_tracking.zip", "w", zipfile.ZIP_DEFLATED) as z:
             z.write(backup, "mlflow.db")
-            for p in sorted((root / "outputs/mlartifacts").rglob("*")):
-                if p.is_file():
+            for p in sorted(artifacts.rglob("*")):
+                if (p.is_file() and p.name not in PRIVATE_NOTES
+                        and not any(part.startswith(".") for part in p.relative_to(artifacts).parts)):
                     z.write(p, p.relative_to(root))
-    bundle = out / "aie683_research.bundle"
-    subprocess.run(["git", "bundle", "create", str(bundle), "--all"], check=True)
-    subprocess.run(["git", "bundle", "verify", str(bundle)], check=True, capture_output=True)
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    (out / "README_TESLIM.md").write_text(f"""# AIE683 ilerleme raporu teslim paketi
-
-Rapor: {pdf_name}. Dört sayfalık IEEE taslağı gerçek SciFact/NFCorpus deneylerine dayanır. Yazar: Umut Eren Keiyinci; ders: AIE683; öğretim üyesi: Dr. Hakan Emekci.
-
-Durum: PDF, deneyler, kaynak kodu, testler ve yerel Git geçmişi hazırdır. Araştırma kodu gerçek GitHub deposunda yayımlandı: https://github.com/KEIYINC/aie683-retrieval-failure-audit . `research_code/PUBLISH.md` mevcut depoyu güncelleme yönergesini içerir.
-
-Kaynak anlık görüntüsü: `{commit}`. `aie683_research.bundle` gerçek commit geçmişidir. `git clone aie683_research.bundle calisma` ile açılabilir. `research_code/README.md` kurulum, veri indirme, deney ve rapor derleme komutlarını açıklar.
-
-644 model-koşul değerlendirmesi ve bir rapor-artifact MLflow run'ı vardır. 48 test geçti. Bağımsız temiz çalıştırma 644 koşulun metriklerini, sıralama ve tahmin hash'lerini aynen üretti. 40.250 tahmin satırı kayıtlarla karşılaştırıldı. `research_code/outputs/results/verification.json` doğrulama kanıtıdır.
-
-MLflow kayıtlarını açmak için `mlflow_tracking.zip` dosyasını `research_code/` içine çıkarın, o klasörde `uv run python scripts/relocate_tracking.py` çalıştırın ve README'deki yerel sunucu komutunu kullanın. Bu arşiv veri tabanını ve gerçek artifact'ları içerir; ham belge koleksiyonları pakete eklenmedi.
-
-Bağımsız LaTeX derlemesi: bu klasörde `tectonic progress_report.tex`. Sayılar ve tablolar `generated_*.tex` dosyalarından, şekiller `figures/` klasöründen alınır.
-
-Resmî portal tek ZIP ve en çok 100 MB kabul ediyor. Ana teslim arşivi `{zip_name}` dosyasıdır. Raporda yayımlanan gerçek GitHub deposunun bağlantısı bulunur. Üniversite portalına teslim yapılmadı. Teslimden önce raporun bulgularını ve gerçek AI-kullanım beyanını okuyun.
-
-Son tarih: 3 Aralık 2026, 23.59 Türkiye saati. Resmî yönerge: https://github.com/hemekci/AIE683-Machine-Learning/blob/main/project/README.md
-""")
-    excluded = {zip_name, "delivery_verification.json", "SHA256SUMS.txt"}
-    members = [p for p in sorted(out.rglob("*")) if p.is_file() and p.name not in excluded]
-    sums = "\n".join(f"{sha(p)}  {p.relative_to(out)}" for p in members) + "\n"
-    (out / "SHA256SUMS.txt").write_text(sums)
-    with zipfile.ZipFile(out / zip_name, "w", compression=zipfile.ZIP_DEFLATED) as z:
-        for p in members + [out / "SHA256SUMS.txt"]:
-            z.write(p, p.relative_to(out))
-    with zipfile.ZipFile(out / zip_name) as z:
+        with zipfile.ZipFile(out / "mlflow_tracking.zip") as z:
+            assert z.testzip() is None
+            tracking_members = len(z.namelist())
+    with zipfile.ZipFile(out / ZIP_NAME, "w", zipfile.ZIP_DEFLATED) as z:
+        for name in members:
+            z.write(out / name, name)
+    with zipfile.ZipFile(out / ZIP_NAME) as z:
         assert z.testzip() is None
-        entries = z.namelist()
-        assert pdf_name in entries and "research_code/uv.lock" in entries
-        assert "research_code/outputs/results/run_registry.csv" in entries
-        assert not any(set(Path(p).parts) & {"data", ".venv", "cache", ".git"} for p in entries)
-    verification = {"git_commit": commit, "pdf_sha256": sha(out / pdf_name),
-                    "zip_sha256": sha(out / zip_name), "zip_bytes": (out / zip_name).stat().st_size,
-                    "zip_members": len(entries), "zip_crc_check_passed": True,
-                    "under_portal_100MB_limit": (out / zip_name).stat().st_size < 100_000_000,
-                    "contains_raw_datasets": False, "remote_repository_published": True,
-                    "repository_url": "https://github.com/KEIYINC/aie683-retrieval-failure-audit"}
-    (out / "delivery_verification.json").write_text(json.dumps(verification, indent=2))
+        assert z.namelist() == members
+        assert hashlib.sha256(z.read(PDF_NAME)).hexdigest() == sha(root / "paper/progress_report.pdf")
+    assert (out / ZIP_NAME).stat().st_size < 100_000_000
+    verification = {
+        "git_commit": commit, "repository_url": REPOSITORY,
+        "pdf_sha256": sha(out / PDF_NAME), "zip_sha256": sha(out / ZIP_NAME),
+        "zip_bytes": (out / ZIP_NAME).stat().st_size, "zip_members": members,
+        "tracking_members": tracking_members, "finished_tracking_runs": len(finished),
+        "evaluation_runs": len(run_ids), "zip_crc_check_passed": True,
+        "under_portal_100MB_limit": True, "contains_raw_datasets": False,
+    }
+    checks = root / "outputs/local_checks"
+    checks.mkdir(parents=True, exist_ok=True)
+    (checks / "delivery_verification.json").write_text(json.dumps(verification, indent=2))
     print(json.dumps(verification, indent=2))
 
 

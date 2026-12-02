@@ -67,7 +67,6 @@ At 25% evaluation-only retention, logistic Brier changes to 0.458466/0.312562 wi
 - `outputs/tables/preferred_model_by_mask.csv`: descriptive raw-model order changes and margins.
 - `outputs/results/verification.json`: saved metrics versus predictions/MLflow, core source hash and clean-reproduction comparison.
 - `outputs/results/paper_numeric_manifest.json`: exact source values rendered in numerical LaTeX macros.
-- `outputs/results/source_verification.md`: primary bibliography links and submission requirements.
 - `outputs/figures/`: vector PDF figures and PNG previews.
 - `paper/`: IEEE source, bibliography, generated tables/macros and compiled PDF.
 - `mlflow.db`, `outputs/mlartifacts/`: complete local tracking state; distributed as the separate tracking archive, excluded from Git.
@@ -88,7 +87,7 @@ Open `http://127.0.0.1:5000` locally. If the workspace was moved, first run:
 uv run python scripts/relocate_tracking.py
 ```
 
-That helper rewrites only experiment/run artifact-location prefixes in this project's SQLite database, pointing to the accompanying `outputs/mlartifacts` directory. It does not change metrics, parameters, run IDs or artifact contents. The supplied tracking archive preserves all original run evidence; the registry and summary CSVs are sufficient to inspect results without launching the UI.
+That helper rewrites only experiment/run artifact-location prefixes in this project's SQLite database, pointing to the accompanying `outputs/mlartifacts` directory. It does not change metrics, parameters, run IDs or artifact contents. The supplied tracking archive preserves original run evidence, parameters, metrics and scientific artifacts; the registry and summary CSVs are sufficient to inspect results without launching the UI.
 
 ## Limitations and remaining experiments
 
@@ -96,15 +95,15 @@ These experiments use positive-only reference qrels, a single split and one lexi
 
 ## Repository and submission
 
-The complete research source is published at [github.com/KEIYINC/aie683-retrieval-failure-audit](https://github.com/KEIYINC/aie683-retrieval-failure-audit). The local source repository and supplied Git bundle preserve the source history. Clone the public repository to reproduce the study:
+The complete research source is published at [github.com/KEIYINC/aie683-retrieval-failure-audit](https://github.com/KEIYINC/aie683-retrieval-failure-audit). The repository preserves the source history. Clone the public repository to reproduce the study:
 
 ```bash
 git clone https://github.com/KEIYINC/aie683-retrieval-failure-audit.git
 cd aie683-retrieval-failure-audit
 ```
 
-Then follow the setup and execution commands above. `PUBLISH.md` describes how to update the existing repository. The repository includes lightweight results and the environment lock file; the separate tracking archive preserves the original local MLflow state.
+Then follow the setup and execution commands above. The repository includes the paper sources, tests, checked results and environment lock file; the separate tracking archive preserves the original run parameters, metrics and scientific artifacts.
 
-The portal was inspected read-only and accepts one ZIP up to 100 MB. No university submission was performed. The progress component is a draft plus baseline results and a code-repository link; the instructor's in-class final-paper target is 5–6 focused pages, while this progress report is a shorter draft with preliminary results. `deliverables/2026-12-03/` contains the PDF, sources, light supplementary code/results, preserved Git bundle and tracking archive. Review the real result and AI-use statement before submitting.
+The portal was inspected read-only and accepts one ZIP up to 100 MB. No university submission was performed. The progress component is a draft plus baseline results and a code-repository link; the instructor's in-class final-paper target is 5–6 focused pages, while this progress report is a shorter draft with preliminary results. The submission ZIP contains the report PDF, a short README linking to the exact source commit, and the original MLflow tracking archive. Full code, paper sources, checked results and reproduction instructions are available in this repository. Local copies of the previous delivery and preparation notes are kept in the ignored `archive/` directory.
 
 AI tools assisted with code development and verification, and with drafting and rephrasing sentences in the report. The author remains responsible for the submitted work.
