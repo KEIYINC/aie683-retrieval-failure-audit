@@ -1,15 +1,24 @@
-# Remote repository publication
+# Published research repository
 
-Remote publication is unfinished. The connected GitHub tool could read the authenticated account but could not create a repository; no accessible destination repository was returned. The browser helper failed to start, and an authenticated `gh` command was unavailable. The source and real local commits are preserved.
+The complete research code is public at [github.com/KEIYINC/aie683-retrieval-failure-audit](https://github.com/KEIYINC/aie683-retrieval-failure-audit). The source, locked environment, tests, lightweight experimental outputs and report sources are available there. The original MLflow tracking database and artifacts are supplied separately in the delivery package.
 
-After installing and authenticating GitHub CLI, run these commands from this source repository (or clone the supplied Git bundle first):
+Clone the repository to inspect or reproduce the study:
 
 ```bash
-gh auth login
-gh repo create aie683-retrieval-failure-audit --public --source . --remote origin --push
-gh repo view --json url --jq .url
+git clone https://github.com/KEIYINC/aie683-retrieval-failure-audit.git
+cd aie683-retrieval-failure-audit
 ```
 
-The final command returns the actual URL. Add that verified URL to the report's availability statement, recompile the PDF, and rebuild the delivery ZIP. The university expects a code repository link, so the packaged local source alone does not satisfy that formal item. No guessed URL is provided here.
+Follow `README.md` for environment setup, dataset preparation, experiments and paper compilation. After making a reviewed change in an authenticated local checkout, update the existing repository:
 
-The tracked content excludes raw data, cache, the Python environment, SQLite tracking state and local MLflow artifact directories. Before a push, inspect `git ls-files` and `git status --short`. The lightweight CSV evidence contains benchmark query/document IDs, model probabilities and experiment metadata, without corpus documents or credentials.
+```bash
+git status --short
+git diff
+git add <reviewed-files>
+git commit -m "Describe the research update"
+git push origin main
+```
+
+Do not create a second repository for updates. Recompile the PDF and rebuild the delivery ZIP after changing the report or reported evidence. University-portal submission remains a separate action and has not been performed.
+
+The tracked content excludes raw data, caches, the Python environment, SQLite tracking state and local MLflow artifact directories. Inspect `git ls-files` before publishing further changes. Lightweight CSV evidence contains benchmark query/document IDs, model probabilities and experiment metadata, without corpus documents or credentials.

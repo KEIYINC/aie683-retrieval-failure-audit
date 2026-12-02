@@ -96,7 +96,14 @@ These experiments use positive-only reference qrels, a single split and one lexi
 
 ## Repository and submission
 
-The local source repository and Git bundle are real. Remote GitHub publication was unavailable: the connected GitHub tools expose no repository-creation action, no accessible target repository was returned, no authenticated `gh` CLI was present, and the browser helper could not start. No URL has been invented. `PUBLISH.md` gives the exact commands to publish after authenticating a local GitHub CLI. A remote repository link is an outstanding formal course requirement.
+The complete research source is published at [github.com/KEIYINC/aie683-retrieval-failure-audit](https://github.com/KEIYINC/aie683-retrieval-failure-audit). The local source repository and supplied Git bundle preserve the source history. Clone the public repository to reproduce the study:
+
+```bash
+git clone https://github.com/KEIYINC/aie683-retrieval-failure-audit.git
+cd aie683-retrieval-failure-audit
+```
+
+Then follow the setup and execution commands above. `PUBLISH.md` describes how to update the existing repository. The repository includes lightweight results and the environment lock file; the separate tracking archive preserves the original local MLflow state.
 
 The portal was inspected read-only and accepts one ZIP up to 100 MB. No university submission was performed. The progress component is a draft plus baseline results and a code-repository link; the final paper's 6–8-page rule is not a separate progress-report page limit. `deliverables/2026-12-03/` contains the PDF, sources, light supplementary code/results, preserved Git bundle and tracking archive. Review the real result and AI-use statement before submitting.
 

@@ -55,7 +55,7 @@ def main():
 
 Rapor: {pdf_name}. Beş sayfalık IEEE taslağı gerçek SciFact/NFCorpus deneylerine dayanır. Yazar: Umut Eren Keiyinci; ders: AIE683; öğretim üyesi: Dr. Hakan Emekci.
 
-Durum: PDF, deneyler, kaynak kodu, testler ve yerel Git geçmişi hazırdır. Çevrim içi GitHub depo bağlantısı yayımlanamadı; bu, dersin açık kalan resmî teslim koşuludur. GitHub hesabı okunabildi fakat araç yeni depo oluşturamıyor; kullanılabilir hedef depo, kimliği doğrulanmış gh komutu ve çalışan tarayıcı yardımcısı bulunmadı. `research_code/PUBLISH.md` yayımlama komutlarını içerir. Raporda sahte bağlantı yoktur.
+Durum: PDF, deneyler, kaynak kodu, testler ve yerel Git geçmişi hazırdır. Araştırma kodu gerçek GitHub deposunda yayımlandı: https://github.com/KEIYINC/aie683-retrieval-failure-audit . `research_code/PUBLISH.md` mevcut depoyu güncelleme yönergesini içerir.
 
 Kaynak anlık görüntüsü: `{commit}`. `aie683_research.bundle` gerçek commit geçmişidir. `git clone aie683_research.bundle calisma` ile açılabilir. `research_code/README.md` kurulum, veri indirme, deney ve rapor derleme komutlarını açıklar.
 
@@ -65,7 +65,7 @@ MLflow kayıtlarını açmak için `mlflow_tracking.zip` dosyasını `research_c
 
 Bağımsız LaTeX derlemesi: bu klasörde `tectonic progress_report.tex`. Sayılar ve tablolar `generated_*.tex` dosyalarından, şekiller `figures/` klasöründen alınır.
 
-Resmî portal tek ZIP ve en çok 100 MB kabul ediyor. Ana teslim arşivi `{zip_name}` dosyasıdır. GitHub bağlantısı yayımlandığında gerçek URL'yi rapora ekleyip PDF/ZIP'i yeniden derleyin. Üniversite portalına teslim yapılmadı. Teslimden önce raporun bulgularını ve gerçek AI-kullanım beyanını okuyun.
+Resmî portal tek ZIP ve en çok 100 MB kabul ediyor. Ana teslim arşivi `{zip_name}` dosyasıdır. Raporda yayımlanan gerçek GitHub deposunun bağlantısı bulunur. Üniversite portalına teslim yapılmadı. Teslimden önce raporun bulgularını ve gerçek AI-kullanım beyanını okuyun.
 
 Son tarih: 3 Aralık 2026, 23.59 Türkiye saati. Resmî yönerge: https://github.com/hemekci/AIE683-Machine-Learning/blob/main/project/README.md
 """)
@@ -86,7 +86,8 @@ Son tarih: 3 Aralık 2026, 23.59 Türkiye saati. Resmî yönerge: https://github
                     "zip_sha256": sha(out / zip_name), "zip_bytes": (out / zip_name).stat().st_size,
                     "zip_members": len(entries), "zip_crc_check_passed": True,
                     "under_portal_100MB_limit": (out / zip_name).stat().st_size < 100_000_000,
-                    "contains_raw_datasets": False, "remote_repository_published": False}
+                    "contains_raw_datasets": False, "remote_repository_published": True,
+                    "repository_url": "https://github.com/KEIYINC/aie683-retrieval-failure-audit"}
     (out / "delivery_verification.json").write_text(json.dumps(verification, indent=2))
     print(json.dumps(verification, indent=2))
 
