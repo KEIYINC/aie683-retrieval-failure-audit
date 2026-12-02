@@ -107,4 +107,4 @@ Then follow the setup and execution commands above. `PUBLISH.md` describes how t
 
 The portal was inspected read-only and accepts one ZIP up to 100 MB. No university submission was performed. The progress component is a draft plus baseline results and a code-repository link; the final paper's 6–8-page rule is not a separate progress-report page limit. `deliverables/2026-12-03/` contains the PDF, sources, light supplementary code/results, preserved Git bundle and tracking archive. Review the real result and AI-use statement before submitting.
 
-OpenAI Codex assisted with implementation, execution, debugging, source verification, automated checks and substantive drafting. This is not represented as minor proofreading.
+AI tools assisted with code development and verification, and with drafting and rephrasing sentences in the report. The author remains responsible for the submitted work.

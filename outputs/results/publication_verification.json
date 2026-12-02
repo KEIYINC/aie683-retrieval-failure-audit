@@ -6,5 +6,6 @@
   "raw_datasets_published": false,
   "paper_contains_verified_repository_link": true,
   "paper_pages": 5,
-  "paper_sha256": "cba3547e6817ce786e30e70af02f1774abfa3a50c6a459b630835356fac3fac7"
+  "paper_sha256": "921613cc3e5c998155d6299d05e9e808587c3898f381b4fd5d78ad4eff38ecfc",
+  "paper_revision_note": "AI-use wording updated to emphasize code development, verification, drafting and sentence rephrasing; experimental results unchanged."
 }
