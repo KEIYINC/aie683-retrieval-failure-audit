@@ -53,7 +53,7 @@ def main():
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     (out / "README_TESLIM.md").write_text(f"""# AIE683 ilerleme raporu teslim paketi
 
-Rapor: {pdf_name}. Beş sayfalık IEEE taslağı gerçek SciFact/NFCorpus deneylerine dayanır. Yazar: Umut Eren Keiyinci; ders: AIE683; öğretim üyesi: Dr. Hakan Emekci.
+Rapor: {pdf_name}. Dört sayfalık IEEE taslağı gerçek SciFact/NFCorpus deneylerine dayanır. Yazar: Umut Eren Keiyinci; ders: AIE683; öğretim üyesi: Dr. Hakan Emekci.
 
 Durum: PDF, deneyler, kaynak kodu, testler ve yerel Git geçmişi hazırdır. Araştırma kodu gerçek GitHub deposunda yayımlandı: https://github.com/KEIYINC/aie683-retrieval-failure-audit . `research_code/PUBLISH.md` mevcut depoyu güncelleme yönergesini içerir.
 

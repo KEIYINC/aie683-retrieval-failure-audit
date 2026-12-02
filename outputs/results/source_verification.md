@@ -45,3 +45,7 @@ Do not claim ours is the first study without a systematic literature review. Use
 - Outcome-ambiguity Brier bounds are not bootstrap confidence intervals. Bounds overlap alone is not a paired dominance test.
 - If calibration uses the same validation set as model selection, it remains test-free but may be optimistic/unstable; report split size and the exact fitting sequence.
 - Keep AI disclosure accurate: implementation, experiment execution, debugging, source checks and substantive drafting were assisted, not merely minor proofreading.
+
+## In-class scope clarification
+
+On 2 December 2026, the author reported an in-class instruction that the final research paper should be a focused, publishable 5–6-page study. This supplied expectation guides the current scope. The published general README separately states 6–8 pages excluding references; it does not specify a progress-report cap. The revised progress draft uses four pages including references.

@@ -5,7 +5,7 @@
   "full_source_and_results_published": true,
   "raw_datasets_published": false,
   "paper_contains_verified_repository_link": true,
-  "paper_pages": 5,
-  "paper_sha256": "921613cc3e5c998155d6299d05e9e808587c3898f381b4fd5d78ad4eff38ecfc",
-  "paper_revision_note": "AI-use wording updated to emphasize code development, verification, drafting and sentence rephrasing; experimental results unchanged."
+  "paper_pages": 4,
+  "paper_sha256": "0bd15b2c055703c682fe4ef29f537a80c991bd17c9ca292b064691054ec37be0",
+  "paper_revision_note": "Focused four-page progress report; mathematical loss-shift explanation, compact tables and narrowed final-study priorities. All measured numerical values unchanged."
 }

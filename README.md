@@ -23,7 +23,7 @@ uv run python scripts/verify_evidence.py
 tectonic --keep-logs --keep-intermediates paper/progress_report.tex
 ```
 
-`tectonic` is a separate LaTeX compiler; its initial run downloads the IEEE class, bibliography style, fonts, and TeX resources. The PDF is `paper/progress_report.pdf`. The generated TeX tables and numerical macros are imported from actual CSV evidence. The paper's two displayed figures are generated from measured results; shaded bands are the range of five masks, not confidence intervals.
+`tectonic` is a separate LaTeX compiler; its initial run downloads the IEEE class, bibliography style, fonts, and TeX resources. The PDF is `paper/progress_report.pdf`. The generated TeX tables and numerical macros are imported from actual CSV evidence. The paper displays the measured evaluation-only Brier figure; both generated figures remain available as supplementary outputs. Shaded bands are the range of five masks, not confidence intervals.
 
 To reuse an existing SciFact download, replace the preparation command with:
 
@@ -105,6 +105,6 @@ cd aie683-retrieval-failure-audit
 
 Then follow the setup and execution commands above. `PUBLISH.md` describes how to update the existing repository. The repository includes lightweight results and the environment lock file; the separate tracking archive preserves the original local MLflow state.
 
-The portal was inspected read-only and accepts one ZIP up to 100 MB. No university submission was performed. The progress component is a draft plus baseline results and a code-repository link; the final paper's 6–8-page rule is not a separate progress-report page limit. `deliverables/2026-12-03/` contains the PDF, sources, light supplementary code/results, preserved Git bundle and tracking archive. Review the real result and AI-use statement before submitting.
+The portal was inspected read-only and accepts one ZIP up to 100 MB. No university submission was performed. The progress component is a draft plus baseline results and a code-repository link; the instructor's in-class final-paper target is 5–6 focused pages, while this progress report is a shorter draft with preliminary results. `deliverables/2026-12-03/` contains the PDF, sources, light supplementary code/results, preserved Git bundle and tracking archive. Review the real result and AI-use statement before submitting.
 
 AI tools assisted with code development and verification, and with drafting and rephrasing sentences in the report. The author remains responsible for the submitted work.
