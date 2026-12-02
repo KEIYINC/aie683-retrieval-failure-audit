@@ -71,7 +71,7 @@ def main():
     (PAPER / "generated_baseline_table.tex").write_text("\n".join(lines) + "\n")
 
     mode_names = {"eval_only": "Test", "train_only": "Train", "both": "Train + test"}
-    lines = [r"\begin{table}[t]", r"\centering\caption{Logistic regression at 25\% retention: mean Brier across five masks, scored against observed and reference proxies. Tuning/calibration labels stay fixed. Intervals and source run IDs are supplied in the CSV.}",
+    lines = [r"\begin{table}[t]", r"\centering\caption{Logistic regression at 25\% retention (five-mask means). Test uses the reference-trained model; Train and Train + test share the masked-training fit. Observed uses the evaluation labels for that setting; Reference uses the original test qrels.}",
              r"\label{tab:mask}\small", r"\begin{tabular}{llrr}", r"\toprule",
              r"Dataset & Masked labels & Observed & Reference\\", r"\midrule"]
     for ds in names:
