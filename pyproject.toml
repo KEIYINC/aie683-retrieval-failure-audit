@@ -1,0 +1,10 @@
+[project]
+name = "aie683-retrieval-audit"
+version = "0.1.0"
+description = "Reproducible audit of retrieval-failure probabilities under incomplete qrels"
+requires-python = ">=3.11,<3.13"
+dependencies = ["numpy>=2.0,<3", "pandas>=2.2,<3", "scipy>=1.14,<2", "scikit-learn>=1.6,<1.8", "matplotlib>=3.9,<4", "mlflow>=3.0,<4", "rank-bm25==0.2.2", "pyyaml>=6,<7", "pytest>=8,<10", "pypdf>=6,<7"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
